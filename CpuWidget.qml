@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -111,7 +112,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingS
 
-            DankIcon {
+            DIcon {
                 name: "memory"
                 size: root.iconSizeLarge
                 color: Theme.surfaceText
@@ -257,7 +258,7 @@ PluginComponent {
                                 height: 16
                                 anchors.verticalCenter: parent.verticalCenter
 
-                                DankIcon {
+                                DIcon {
                                     anchors.fill: parent
                                     visible: modelData.killable
                                     name: "close"
