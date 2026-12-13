@@ -30,7 +30,10 @@ PluginComponent {
     }
     readonly property real cpuPercent: showLoadAvg ? loadPercent : DgopService.cpuUsage
 
-    Component.onCompleted: DgopService.addRef(["cpu", "system"])
+    Component.onCompleted: {
+        DgopService.addRef(["cpu", "system"])
+        refreshRows()
+    }
     Component.onDestruction: DgopService.removeRef(["cpu", "system"])
 
     readonly property real pillFont: Theme.barTextSize(barThickness, barConfig ? barConfig.fontScale : undefined, barConfig ? barConfig.maximizeWidgetText : undefined)
@@ -107,9 +110,20 @@ PluginComponent {
         killProcess.running = true
     }
 
+    // A rebuilt bar (after a lock or monitors off) starts with no rows; scan once so the first open is never empty.
+    function refreshRows() {
+        if (!rowsProcess.running)
+            rowsProcess.running = true
+    }
+
     horizontalBarPill: Component {
         Row {
             spacing: Theme.spacingS
+
+            // Hovering starts a scan, so the list is fresh by the time the click opens it.
+            HoverHandler {
+                onHoveredChanged: if (hovered) root.refreshRows()
+            }
 
             DankIcon {
                 name: "memory"

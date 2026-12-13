@@ -1,5 +1,9 @@
 # Changelog
 
+### 1.7.1: 2026-12-13
+
+* Fix empty popout after the bar rebuilds
+
 ### 1.7.0: 2026-10-25
 
 * Add option to show load average as the bar number
